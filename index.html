@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Curling The Skip's Signals カーリング スキップの合図</title>
+<style>
+:root{
+  --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --bg:#f3f6f9;--surface:#fff;--ink:#17222d;--muted:#5b6876;--rule:#d9e1e8;
+  --accent:#1f5fae;
+  --kA:#2E7D32;--kB:#B86E00;--kC:#B3261E;--kD:#6A3FA0;--kW:#44505c;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7}
+.wrap{max-width:840px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px}
+.subtitle{margin:-2px 0 8px;font-size:16px;font-weight:700;color:var(--muted)}
+h2{font-size:19px;margin:32px 0 4px;line-height:1.4}
+h2 + p{margin-top:0}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:14px}
+
+.k{display:inline-block;min-width:24px;text-align:center;color:#fff;font-weight:700;font-size:13px;line-height:22px;border-radius:6px;padding:0 6px}
+.kA{background:var(--kA)}.kB{background:var(--kB)}.kC{background:var(--kC)}.kD{background:var(--kD)}.kW{background:var(--kW)}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px}
+.seq .arw{color:var(--muted)}
+.seq .opt{opacity:.55}
+
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px;line-height:1.4;display:flex;align-items:center;gap:8px}
+.card h3 small{font-size:12px;font-weight:400;color:var(--muted)}
+.card p{margin:0;font-size:14px}
+.spec{margin:0;font-size:14px}
+.spec dt{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.spec dt:first-child{margin-top:0}
+.spec dd{margin:0}
+.card img{display:block;width:100%;max-width:390px;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--rule)}
+.card .note{font-size:13px}
+
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-top:8px}
+.box h3{font-size:16px;margin:0 0 6px}
+h3.sub{font-size:16px;margin:12px 0 8px}
+ol.steps{margin:0;padding-left:1.4em}
+ol.steps li{margin:0 0 8px}
+ol.steps li:last-child{margin:0}
+ul.rules{margin:0;padding-left:1.2em}
+ul.rules li{margin:0 0 6px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;min-width:520px;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);background:var(--bg)}
+
+footer{margin-top:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:10px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Curling The Skip's Signals</h1>
+  <p class="subtitle">カーリング スキップの合図</p>
+  <p class="lead">国内外のクラブで広く使われている合図を参考にまとめています。<br>公式の定義はありませんので、チームごとに決めていきましょう。</p>
+</header>
+
+<main>
+<h2 id="base">1. 基本の合図</h2>
+<h3 class="sub">ショットの合図</h3>
+
+<div class="grid">
+  <article class="card"><h3><span class="k kA">A</span>止める場所を叩く</h3>
+    <p>止めたい位置の氷を、ブラシで叩きます。ドローやガードの強さは、叩く位置そのもので伝わります。</p>
+    <img src="img/base-a.svg" alt="止めたい位置の氷を叩く合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kB">B</span>当てる場所を叩く</h3>
+    <p>ストーンの上を叩けば正面から、側面を叩けばその側に当てます。</p>
+    <img src="img/base-b.svg" alt="ストーンの上と側面を叩く合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kC">C</span>叩いて後ろへ振る</h3>
+    <p>出したいストーンを叩き、そのままブラシを後ろへ振り上げます。叩くところまではBと同じで、振ることで「出す」になります。</p>
+    <img src="img/base-c.svg" alt="ストーンを叩いて後ろへ振る合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kD">D</span>経路をなぞる</h3>
+    <p>ストーンが通る経路を、ブラシでなぞります。なぞり終えたら、終点をAで叩きます。</p>
+    <img src="img/base-d.svg" alt="経路をなぞる合図" width="390" loading="lazy"></article>
+</div>
+
+<h3 class="sub" style="margin-top:24px">ウェイトの合図（必要に応じてつける）</h3>
+<div class="grid">
+  <article class="card"><h3><span class="k kW">W</span>ピール<small>Peel weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>投げたストーンも一緒に出したい</dd><dt>何にも当たらなければ止まる位置</dt><dd>止まらずに外へ出る</dd></dl>
+    <img src="img/w-strike.svg" alt="手を肩に置く合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kW">W</span>ボード<small>Board weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>コントロールしたいテイクアウト</dd><dt>何にも当たらなければ止まる位置</dt><dd>ハックの後ろの壁</dd></dl>
+    <img src="img/w-barrier.svg" alt="お腹の前で手を往復させる合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kW">W</span>ハック<small>Hack weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>最も弱いテイクアウト。投げたストーンを残したいときなど</dd><dt>何にも当たらなければ止まる位置</dt><dd>奥のハック</dd></dl>
+    <img src="img/w-hack.svg" alt="脚を上げて触る合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kW">W</span>バックライン<small>Back line weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（ティーより強め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>バックライン</dd></dl>
+    <img src="img/w-back.svg" alt="バックラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
+  <article class="card"><h3><span class="k kW">W</span>ティー<small>Tee weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（弱め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>ティーライン</dd></dl>
+    <img src="img/w-tee.svg" alt="ティーラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
+</div>
+
+<h2 id="combo">2. ショット別の組み合わせ</h2>
+<div class="grid" id="combos"></div>
+</main>
+
+<footer>
+  <div>最終更新：2026年12月10日</div>
+  <div>author：halau</div>
+</footer>
+</div>
+
+<script>
+/* seq：基本の合図の並び。"A?" のように ? を付けると「必要なときだけ」。W はウェイト */
+const COMBOS = [
+  { img:"draw", name:"ドロー", en:"Draw", seq:["D","A"], what:"止めたい位置まで、経路をなぞってから叩きます。" },
+  { img:"guard", name:"ガード／コーナーガード", en:"Guard", seq:["A"], what:"ハウスの手前の、止めたい位置を叩きます。コーナーガードは、センターラインから外れた位置を叩きます。" },
+  { img:"freeze", name:"フリーズ", en:"Freeze", seq:["D","A"], what:"止まっているストーンのすぐ手前までなぞり、くっつける位置を叩きます。" },
+  { img:"takeout", name:"テイクアウト／ピール", en:"Takeout / Peel", seq:["B","C","W"], what:"出したいストーンを叩き、そのまま後ろへ振ります。投げたストーンは出てよいので、行き先は示しません。" },
+  { img:"hitstay", name:"ヒット＆ステイ", en:"Hit and stay", seq:["B","C","A","W"], what:"出したいストーンを叩いて後ろへ振り、投げたストーンを止める位置（当てた位置）を叩きます。" },
+  { img:"hitroll", name:"ヒット＆ロール", en:"Hit and roll", seq:["B","C","D","A","W"], what:"当てる側面を叩いて後ろへ振り、当たった点からロール先までなぞって、ロール先を叩きます。" },
+  { img:"raise", name:"レイズ／タップバック", en:"Raise / Tap back", seq:["B","A","A?"], what:"押したいストーンを叩き、押し込む先を叩きます。投げたストーンも残したいときは、その位置も叩きます。", note:"ウェイトの合図は付けません。正面から当てると、押したストーンは、投げたストーンが何にも当たらなければ止まったはずの位置まで進みます。そのため、押し込む先を叩けば強さも伝わります（実際は衝突で勢いが少し失われるので、やや強めに投げます）。" },
+  { img:"wick", name:"ウィック（ティック）", en:"Wick / Tick", seq:["B","A","A?","W"], what:"当てる側面を叩き、当てたストーンをずらす先を叩きます。目的はストーンをずらすことで、出すことではありません。" },
+  { img:"split", name:"スプリット", en:"Split", seq:["B","A","A","W"], what:"当てる側面を叩き、当てたストーンの行き先、投げたストーンの行き先の順に叩きます。2つとも場に残すショットです。" },
+];
+const chip = s => {
+  const opt = s.endsWith("?"), k = s.replace("?","");
+  return `<span class="k k${k}${opt ? " opt" : ""}" title="${opt ? "必要なときだけ" : ""}">${k}</span>`;
+};
+document.getElementById("combos").innerHTML = COMBOS.map(x =>
+  `<article class="card"><h3>${x.name}<small>${x.en}</small></h3>` +
+  `<div class="seq">${x.seq.map(chip).join('<span class="arw">→</span>')}</div>` +
+  `<p>${x.what}</p>` +
+  `<img src="img/${x.img}.svg" alt="${x.name}の合図" width="390" loading="lazy">` +
+  (x.note ? `<p class="note">${x.note}</p>` : "") +
+  `</article>`).join("");
+</script>
+</body>
+</html>
