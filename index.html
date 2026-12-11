@@ -24,6 +24,7 @@ p{margin:0 0 10px}
 .lead{color:var(--muted);font-size:14px}
 
 .k{display:inline-block;min-width:24px;text-align:center;color:#fff;font-weight:700;font-size:13px;line-height:22px;border-radius:6px;padding:0 6px}
+.ks{background:#2E7D32}.kw{background:#985A00}.kt{background:#6A3FA0}
 .kA{background:var(--kA)}.kB{background:var(--kB)}.kC{background:var(--kC)}.kD{background:var(--kD)}.kW{background:var(--kW)}
 .seq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px}
 .seq .arw{color:var(--muted)}
@@ -127,22 +128,22 @@ footer a{color:var(--accent)}
 
 <section class="tp" id="weight" role="tabpanel" aria-labelledby="t-weight" hidden>
 <div class="grid">
-  <article class="card"><h3>ピール<small>Peel weight</small></h3>
+  <article class="card"><h3><span class="k kw" aria-hidden="true">P</span>ピール<small>Peel weight</small></h3>
     <dl class="spec"><dt>使う場面</dt><dd>投げたストーンも一緒に出したい</dd><dt>何にも当たらなければ止まる位置</dt><dd>止まらずに外へ出る</dd></dl>
     <img src="img/w-strike.svg" alt="手を肩に置く合図" width="390" loading="lazy"></article>
-  <article class="card"><h3>ボード<small>Board weight</small></h3>
+  <article class="card"><h3><span class="k kw" aria-hidden="true">B</span>ボード<small>Board weight</small></h3>
     <dl class="spec"><dt>使う場面</dt><dd>コントロールしたいテイクアウト</dd><dt>何にも当たらなければ止まる位置</dt><dd>ハックの後ろの壁</dd></dl>
     <img src="img/w-barrier.svg" alt="お腹の前で手を往復させる合図" width="390" loading="lazy"></article>
-  <article class="card"><h3>ハック<small>Hack weight</small></h3>
+  <article class="card"><h3><span class="k kw" aria-hidden="true">H</span>ハック<small>Hack weight</small></h3>
     <dl class="spec"><dt>使う場面</dt><dd>最も弱いテイクアウト。投げたストーンを残したいときなど</dd><dt>何にも当たらなければ止まる位置</dt><dd>奥のハック</dd></dl>
     <img src="img/w-hack.svg" alt="脚を上げて触る合図" width="390" loading="lazy"></article>
-  <article class="card"><h3>バックライン<small>Back line weight</small></h3>
+  <article class="card"><h3><span class="k kw" aria-hidden="true">B</span>バックライン<small>Back line weight</small></h3>
     <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（ティーより強め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>バックライン</dd></dl>
     <img src="img/w-back.svg" alt="バックラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
-  <article class="card"><h3>ティー<small>Tee weight</small></h3>
+  <article class="card"><h3><span class="k kw" aria-hidden="true">T</span>ティー<small>Tee weight</small></h3>
     <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（弱め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>ティーライン</dd></dl>
     <img src="img/w-tee.svg" alt="ティーラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
-  <article class="card"><h3>ガードの高さ<small>Guard weight</small></h3>
+  <article class="card"><h3><span class="k kw" aria-hidden="true">G</span>ガードの高さ<small>Guard weight</small></h3>
     <dl class="spec"><dt>使う場面</dt><dd>ガードなど、弱めのドロー。ハウスの前には目印がないため、止める高さを指で空中に数字を描いて伝える</dd><dt>何にも当たらなければ止まる位置</dt><dd>ホグラインからハウスまでを3等分して、1：ホグライン寄り、2：中ほど、3：ハウス寄り。4：12フットに入ってもよい</dd></dl>
     <img src="img/w-guard.svg" alt="指で空中に数字を描く合図（例：2）" width="390" loading="lazy"></article>
 </div>
@@ -151,10 +152,10 @@ footer a{color:var(--accent)}
 
 <section class="tp" id="turn" role="tabpanel" aria-labelledby="t-turn" hidden>
 <div class="grid">
-  <article class="card"><h3>ターン<small>Turn</small></h3>
+  <article class="card"><h3><span class="k kt" aria-hidden="true">T</span>ターン<small>Turn</small></h3>
     <dl class="spec"><dt>右手を挙げる</dt><dd>時計回り（右投げのインターン／左投げのアウトターン）。ストーンは右へ曲がります。</dd><dt>左手を挙げる</dt><dd>反時計回り（右投げのアウトターン／左投げのインターン）。ストーンは左へ曲がります。</dd></dl>
     <img src="img/turn.svg" alt="右手か左手を挙げて回転の向きを示す合図" width="390" loading="lazy"></article>
-  <article class="card"><h3>ライン<small>Line</small></h3>
+  <article class="card"><h3><span class="k kt" aria-hidden="true">L</span>ライン<small>Line</small></h3>
     <p>狙って投げる場所にブラシを置いて示します。ストーンが止まる位置ではなく、曲がりを計算に入れた投げる方向です。</p>
     <img src="img/line.svg" alt="投げる方向にブラシを置く合図" width="390" loading="lazy"></article>
 </div>
@@ -186,7 +187,7 @@ const chip = s => {
   return `<span class="k k${k}${opt ? " opt" : ""}" title="${opt ? "必要なときだけ" : ""}">${k}</span>`;
 };
 document.getElementById("combos").innerHTML = COMBOS.map(x =>
-  `<article class="card"><h3>${x.name}<small>${x.en}</small></h3>` +
+  `<article class="card"><h3><span class="k ks" aria-hidden="true">${x.en[0]}</span>${x.name}<small>${x.en}</small></h3>` +
   `<p>${x.what}</p>` +
   `<img src="img/${x.img}.svg" alt="${x.name}の合図" width="390" loading="lazy">` +
   (x.note ? `<p class="note">${x.note}</p>` : "") +
