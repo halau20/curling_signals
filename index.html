@@ -71,15 +71,19 @@ footer a{color:var(--accent)}
 .eq .op{font-size:22px;font-weight:700;line-height:1;color:var(--muted)}
 .eq .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;width:100%}
 .eq .row .bx{height:100%}
+.eq .row3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;width:100%}
+.eq .row3 .bx{height:100%;align-content:center}
+.eq .row3 .bx{padding:10px 4px}
+.eq .row3 .op{font-size:18px}
 .eq .ex{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;font-size:13px}
 .eq .ex .arw{color:var(--muted)}
 .eq .ex2{flex-direction:column;gap:4px}
 .eq .chips{display:flex;align-items:center;gap:4px;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 10px minmax(0,1fr);margin:20px 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 14px}
 .tabs button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:6px 2px;border:1px solid var(--rule);background:var(--surface);color:var(--muted);cursor:pointer;line-height:1.3}
 .tabs button:nth-child(1){border-radius:10px 0 0 10px}
-.tabs button:nth-child(2){border-left:0;border-radius:0 10px 10px 0}
-.tabs button:nth-child(3){grid-column:4;border-radius:10px}
+.tabs button:nth-child(2){border-left:0;border-radius:0}
+.tabs button:nth-child(3){border-left:0;border-radius:0 10px 10px 0}
 .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .tp[hidden]{display:none}
@@ -98,21 +102,22 @@ footer a{color:var(--accent)}
 </header>
 
 <main>
-<div class="eq" role="img" aria-label="ショットの合図は、狙いの合図とウェイトの合図でできている">
-  <div class="bx shot"><b>ショットの合図</b>
-    <div class="row">
-      <div class="bx"><b>狙いの合図</b><div class="ex"><span class="k kA">A</span><span class="k kB">B</span><span class="k kC">C</span><span class="k kD">D</span></div><small><span class="nw">どこへ・どう動かすか</span></small></div>
+<div class="eq" role="img" aria-label="スキップの合図は、ショットとウェイトとターン／ラインの合図でできている">
+  <div class="bx shot"><b>スキップの合図</b>
+    <div class="row3">
+      <div class="bx"><b>ショット</b><small><span class="nw">どこへ・</span><span class="nw">どう動かすか</span></small></div>
       <div class="op">＋</div>
-      <div class="bx"><b>ウェイトの合図</b><div class="ex"><span class="k kW">W</span></div><small>どれだけ強く<br><span class="nw ul">必要に応じてつける</span></small></div>
+      <div class="bx"><b>ウェイト</b><small><span class="nw">どれだけ強く</span><br><span class="ul"><span class="nw">必要に応じて</span><span class="nw">つける</span></span></small></div>
+      <div class="op">＋</div>
+      <div class="bx"><b><span class="nw">ターン／</span><span class="nw">ライン</span></b><small><span class="nw">回転の向きと</span><span class="nw">投げる方向</span></small></div>
     </div>
-    <div class="ex ex2"><small>組み合わせの例：ヒット＆ステイ</small><span class="chips"><span class="k kB">B</span><span class="arw">→</span><span class="k kC">C</span><span class="arw">→</span><span class="k kA">A</span><span class="arw">→</span><span class="k kW">W</span></span></div>
   </div>
 </div>
 
 <div class="tabs" role="tablist" aria-label="合図の種類">
-  <button type="button" role="tab" id="t-aim" aria-controls="aim" aria-selected="false" tabindex="-1">狙いの合図</button>
-  <button type="button" role="tab" id="t-weight" aria-controls="weight" aria-selected="false" tabindex="-1">ウェイトの合図</button>
-  <button type="button" role="tab" id="t-shot" aria-controls="shot" aria-selected="true">ショットの合図</button>
+  <button type="button" role="tab" id="t-shot" aria-controls="shot" aria-selected="true">ショット</button>
+  <button type="button" role="tab" id="t-weight" aria-controls="weight" aria-selected="false" tabindex="-1">ウェイト</button>
+  <button type="button" role="tab" id="t-turn" aria-controls="turn" aria-selected="false" tabindex="-1">ターン／ライン</button>
 </div>
 
 <section class="tp" id="shot" role="tabpanel" aria-labelledby="t-shot">
@@ -120,44 +125,38 @@ footer a{color:var(--accent)}
 <div class="totop"><button type="button">▲ TOPへ戻る</button></div>
 </section>
 
-<section class="tp" id="aim" role="tabpanel" aria-labelledby="t-aim" hidden>
+<section class="tp" id="weight" role="tabpanel" aria-labelledby="t-weight" hidden>
 <div class="grid">
-  <article class="card"><h3><span class="k kA">A</span>止める場所を叩く</h3>
-    <p>止めたい位置の氷を、ブラシで叩きます。ドローやガードの強さは、叩く位置そのもので伝わります。</p>
-    <img src="img/base-a.svg" alt="止めたい位置の氷を叩く合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kB">B</span>当てる場所を叩く</h3>
-    <p>ストーンの上を叩けば正面から、側面を叩けばその側に当てます。</p>
-    <img src="img/base-b.svg" alt="ストーンの上と側面を叩く合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kC">C</span>叩いて後ろへ振る</h3>
-    <p>出したいストーンを叩き、そのままブラシを後ろへ振り上げます。叩くところまではBと同じで、振ることで「出す」になります。</p>
-    <img src="img/base-c.svg" alt="ストーンを叩いて後ろへ振る合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kD">D</span>経路をなぞる</h3>
-    <p>ストーンが通る経路を、ブラシでなぞります。なぞり終えたら、終点をAで叩きます。</p>
-    <img src="img/base-d.svg" alt="経路をなぞる合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>ピール<small>Peel weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>投げたストーンも一緒に出したい</dd><dt>何にも当たらなければ止まる位置</dt><dd>止まらずに外へ出る</dd></dl>
+    <img src="img/w-strike.svg" alt="手を肩に置く合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>ボード<small>Board weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>コントロールしたいテイクアウト</dd><dt>何にも当たらなければ止まる位置</dt><dd>ハックの後ろの壁</dd></dl>
+    <img src="img/w-barrier.svg" alt="お腹の前で手を往復させる合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>ハック<small>Hack weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>最も弱いテイクアウト。投げたストーンを残したいときなど</dd><dt>何にも当たらなければ止まる位置</dt><dd>奥のハック</dd></dl>
+    <img src="img/w-hack.svg" alt="脚を上げて触る合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>バックライン<small>Back line weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（ティーより強め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>バックライン</dd></dl>
+    <img src="img/w-back.svg" alt="バックラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>ティー<small>Tee weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（弱め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>ティーライン</dd></dl>
+    <img src="img/w-tee.svg" alt="ティーラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>ガードの高さ<small>Guard weight</small></h3>
+    <dl class="spec"><dt>使う場面</dt><dd>ガードなど、弱めのドロー。ハウスの前には目印がないため、止める高さを指で空中に数字を描いて伝える</dd><dt>何にも当たらなければ止まる位置</dt><dd>ホグラインからハウスまでを3等分して、1：ホグライン寄り、2：中ほど、3：ハウス寄り。4：12フットに入ってもよい</dd></dl>
+    <img src="img/w-guard.svg" alt="指で空中に数字を描く合図（例：2）" width="390" loading="lazy"></article>
 </div>
 <div class="totop"><button type="button">▲ TOPへ戻る</button></div>
 </section>
 
-<section class="tp" id="weight" role="tabpanel" aria-labelledby="t-weight" hidden>
+<section class="tp" id="turn" role="tabpanel" aria-labelledby="t-turn" hidden>
 <div class="grid">
-  <article class="card"><h3><span class="k kW">W</span>ピール<small>Peel weight</small></h3>
-    <dl class="spec"><dt>使う場面</dt><dd>投げたストーンも一緒に出したい</dd><dt>何にも当たらなければ止まる位置</dt><dd>止まらずに外へ出る</dd></dl>
-    <img src="img/w-strike.svg" alt="手を肩に置く合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kW">W</span>ボード<small>Board weight</small></h3>
-    <dl class="spec"><dt>使う場面</dt><dd>コントロールしたいテイクアウト</dd><dt>何にも当たらなければ止まる位置</dt><dd>ハックの後ろの壁</dd></dl>
-    <img src="img/w-barrier.svg" alt="お腹の前で手を往復させる合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kW">W</span>ハック<small>Hack weight</small></h3>
-    <dl class="spec"><dt>使う場面</dt><dd>最も弱いテイクアウト。投げたストーンを残したいときなど</dd><dt>何にも当たらなければ止まる位置</dt><dd>奥のハック</dd></dl>
-    <img src="img/w-hack.svg" alt="脚を上げて触る合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kW">W</span>バックライン<small>Back line weight</small></h3>
-    <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（ティーより強め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>バックライン</dd></dl>
-    <img src="img/w-back.svg" alt="バックラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kW">W</span>ティー<small>Tee weight</small></h3>
-    <dl class="spec"><dt>使う場面</dt><dd>スプリットやウィックなど、当てたストーンを場に残すショット（弱め）</dd><dt>何にも当たらなければ止まる位置</dt><dd>ティーライン</dd></dl>
-    <img src="img/w-tee.svg" alt="ティーラインに沿ってブラシを往復させる合図" width="390" loading="lazy"></article>
-  <article class="card"><h3><span class="k kW">W</span>ガードの高さ<small>Guard weight</small></h3>
-    <dl class="spec"><dt>使う場面</dt><dd>ガードなど、弱めのドロー。ハウスの前には目印がないため、止める高さを指で空中に数字を描いて伝える</dd><dt>何にも当たらなければ止まる位置</dt><dd>ホグラインからハウスまでを3等分して、1：ホグライン寄り、2：中ほど、3：ハウス寄り。4：12フットに入ってもよい</dd></dl>
-    <img src="img/w-guard.svg" alt="指で空中に数字を描く合図（例：2）" width="390" loading="lazy"></article>
+  <article class="card"><h3>ターン<small>Turn</small></h3>
+    <dl class="spec"><dt>右手を挙げる</dt><dd>時計回り（右投げのインターン／左投げのアウトターン）。ストーンは右へ曲がります。</dd><dt>左手を挙げる</dt><dd>反時計回り（右投げのアウトターン／左投げのインターン）。ストーンは左へ曲がります。</dd></dl>
+    <img src="img/turn.svg" alt="右手か左手を挙げて回転の向きを示す合図" width="390" loading="lazy"></article>
+  <article class="card"><h3>ライン<small>Line</small></h3>
+    <p>狙って投げる場所にブラシを置いて示します。ストーンが止まる位置ではなく、曲がりを計算に入れた投げる方向です。</p>
+    <img src="img/line.svg" alt="投げる方向にブラシを置く合図" width="390" loading="lazy"></article>
 </div>
 <div class="totop"><button type="button">▲ TOPへ戻る</button></div>
 </section>
@@ -188,7 +187,6 @@ const chip = s => {
 };
 document.getElementById("combos").innerHTML = COMBOS.map(x =>
   `<article class="card"><h3>${x.name}<small>${x.en}</small></h3>` +
-  `<div class="seq">${x.seq.map(chip).join('<span class="arw">→</span>')}</div>` +
   `<p>${x.what}</p>` +
   `<img src="img/${x.img}.svg" alt="${x.name}の合図" width="390" loading="lazy">` +
   (x.note ? `<p class="note">${x.note}</p>` : "") +
